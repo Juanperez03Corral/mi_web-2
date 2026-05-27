@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Chin Chin — Sumiller Digital | Asador Madrid</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #0A0705;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            color: #ECE3D8;
+            padding: 24px 20px 40px;
+        }
+        .app-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background-color: #0A0705;
+            border-radius: 32px;
+            box-shadow: 0 25px 45px rgba(0,0,0,0.6);
+        }
+        .header {
+            text-align: center;
+            padding: 24px 20px 12px;
+            border-bottom: 1px solid #3A2A22;
+            margin-bottom: 8px;
+        }
+        .supertitle {
+            font-size: 10px;
+            letter-spacing: 2.5px;
+            color: #C6A15B;
+            margin-bottom: 6px;
+        }
+        .title-main {
+            font-size: 46px;
+            font-style: italic;
+            font-weight: normal;
+            letter-spacing: -1px;
+            color: #F2E8D5;
+        }
+        .sub {
+            font-size: 12px;
+            color: #6F5A48;
+            margin-top: 6px;
+        }
+        .progress-bar {
+            display: flex;
+            gap: 10px;
+            padding: 12px 32px 6px;
+            max-width: 380px;
+            margin: 0 auto;
+        }
+        .pip {
+            flex: 1;
+            height: 3px;
+            background-color: #4A3729;
+            border-radius: 3px;
+            transition: background 0.2s;
+        }
+        .pip.active {
+            background-color: #C6A15B;
+        }
+        .step {
+            background: transparent;
+            padding: 18px 28px 32px;
+            transition: all 0.2s;
+        }
+        .section-title {
+            font-size: 14px;
+            color: #B59D7A;
+            letter-spacing: 1px;
+            margin-top: 22px;
+            margin-bottom: 10px;
+            border-left: 3px solid #C6A15B;
+            padding-left: 12px;
+        }
+        .first-title {
+            margin-top: 0;
+        }
+        .dropdown-group {
+            margin-bottom: 16px;
+        }
+        .dropdown-label {
+            font-size: 11px;
+            color: #A68F6F;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+        select {
+            width: 100%;
+            background-color: #1F1610;
+            border: 1px solid #4A3729;
+            padding: 12px 14px;
+            border-radius: 14px;
+            color: #F2E8D5;
+            font-family: 'Georgia', serif;
+            font-size: 14px;
+            cursor: pointer;
+            outline: none;
+        }
+        select:focus {
+            border-color: #C6A15B;
+        }
+        .chips-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 6px 0 8px;
+        }
+        .chip {
+            background-color: transparent;
+            border: 1px solid #4A3729;
+            padding: 6px 20px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-family: 'Georgia', serif;
+            color: #B59D7A;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .chip.selected {
+            background-color: #8C6E42;
+            border-color: #C6A15B;
+            color: #F9EFE0;
+        }
+        .btn-primary {
+            background-color: #8B2C1D;
+            border: none;
+            width: 100%;
+            padding: 15px;
+            font-size: 17px;
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            color: #F9EFE0;
+            border-radius: 40px;
+            margin-top: 28px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-weight: bold;
+        }
+        .btn-primary:hover {
+            background-color: #AA3F2C;
+        }
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid #4A3729;
+            width: 100%;
+            padding: 11px;
+            font-size: 13px;
+            font-family: 'Georgia', serif;
+            color: #B59D7A;
+            border-radius: 30px;
+            margin-top: 12px;
+            cursor: pointer;
+        }
+        .btn-secondary:hover {
+            background-color: #1F1610;
+        }
+        .cart-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 16px;
+            margin-top: 12px;
+            margin-bottom: 20px;
+        }
+        .plato-card {
+            background-color: #1A110C;
+            border: 1px solid #4A3729;
+            border-radius: 20px;
+            padding: 14px;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        .plato-card.selected {
+            background-color: #2B1E16;
+            border-color: #C6A15B;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        .plato-name {
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+        .plato-desc {
+            font-size: 11px;
+            color: #A68F6F;
+            margin: 5px 0;
+        }
+        .plato-price {
+            color: #C6A15B;
+            font-size: 14px;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+        .counter {
+            font-size: 13px;
+            color: #C6A15B;
+            text-align: right;
+            margin: 8px 0 14px;
+        }
+        .wine-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            margin-top: 16px;
+        }
+        .wine-card {
+            background-color: #1A110C;
+            border: 1px solid #3E2C20;
+            border-radius: 22px;
+            display: flex;
+            overflow: hidden;
+            transition: 0.1s;
+        }
+        .wine-accent {
+            width: 7px;
+        }
+        .wine-accent.accesible { background-color: #6F9E6F; }
+        .wine-accent.ideal { background-color: #C6A15B; }
+        .wine-accent.premium { background-color: #B5651E; }
+        .wine-content {
+            flex: 1;
+            padding: 20px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 16px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+        .badge.accesible { background-color: #6F9E6F20; color: #A3D0A3; border-left: 2px solid #6F9E6F; }
+        .badge.ideal { background-color: #C6A15B20; color: #C6A15B; border-left: 2px solid #C6A15B; }
+        .badge.premium { background-color: #B5651E20; color: #E6A870; border-left: 2px solid #B5651E; }
+        .wine-name {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+        .wine-meta {
+            font-size: 11px;
+            color: #9C8368;
+            letter-spacing: 0.3px;
+            margin-bottom: 12px;
+        }
+        .wine-desc {
+            font-size: 13px;
+            color: #D1C3B0;
+            line-height: 1.45;
+            margin-bottom: 12px;
+        }
+        .sommelier-note {
+            background: #2A1D15;
+            padding: 12px 14px;
+            border-radius: 14px;
+            margin: 12px 0 10px;
+            font-style: italic;
+            font-size: 13px;
+            color: #E6CDA8;
+            border-left: 3px solid #C6A15B;
+        }
+        .wine-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .wine-price {
+            font-size: 26px;
+            font-weight: bold;
+            color: #C6A15B;
+        }
+        .wine-pair {
+            font-size: 12px;
+            color: #A68F6F;
+        }
+        .spinner-text {
+            font-style: italic;
+            color: #A68F6F;
+            padding: 45px 0;
+            text-align: center;
+            font-size: 18px;
+        }
+        @media (max-width: 680px) {
+            .step {
+                padding: 16px;
+            }
+            .title-main {
+                font-size: 34px;
+            }
+            .cart-grid {
+                grid-template-columns: 1fr;
+            }
+            .wine-card {
+                flex-direction: column;
+            }
+            .wine-accent {
+                width: 100%;
+                height: 4px;
+            }
+        }
+        .categoria-titulo {
+            font-size: 13px;
+            color: #C6A15B;
+            margin: 14px 0 8px;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <div class="header">
+        <div class="supertitle">SUMILLER DIGITAL · ASADOR MADRILEÑO</div>
+        <div class="title-main">Chin Chin</div>
+        <div class="sub">el arte del maridaje · asadores desde 1994</div>
+    </div>
+    <div class="progress-bar" id="progressBar">
+        <div class="pip active" data-step="1"></div>
+        <div class="pip" data-step="2"></div>
+        <div class="pip" data-step="3"></div>
+    </div>
+
+    <!-- STEP 1: PERFIL -->
+    <div id="step1" class="step">
+        <div class="section-title first-title">Tu Perfil</div>
+        <div class="dropdown-group">
+            <div class="dropdown-label">Edad</div>
+            <select id="edadSelect">
+                <option value="">Selecciona...</option>
+                <option>18–25 años</option><option>26–35 años</option><option>36–50 años</option>
+                <option>51–65 años</option><option>Más de 65</option>
+            </select>
+        </div>
+        <div class="dropdown-group">
+            <div class="dropdown-label">Género</div>
+            <select id="generoSelect">
+                <option value="">Selecciona...</option>
+                <option>Hombre</option><option>Mujer</option><option>Prefiero no decir</option>
+            </select>
+        </div>
+        <div class="section-title">¿Con qué frecuencia disfrutas del vino?</div>
+        <div class="chips-container" id="frecGroup">
+            <span data-val="Ocasionalmente" class="chip">Ocasionalmente</span>
+            <span data-val="Fines de semana" class="chip">Fines de semana</span>
+            <span data-val="Varias veces/semana" class="chip">Varias veces/semana</span>
+            <span data-val="Aficionado experto" class="chip">Aficionado experto</span>
+        </div>
+        <div class="section-title">¿Qué tipo de vino sueles preferir?</div>
+        <div class="chips-container" id="tipoGroup">
+            <span data-val="Tinto" class="chip">Tinto</span>
+            <span data-val="Blanco" class="chip">Blanco</span>
+            <span data-val="Rosado" class="chip">Rosado</span>
+            <span data-val="Espumoso" class="chip">Espumoso / Cava</span>
+            <span data-val="Generoso" class="chip">Generosos (Fino, Oloroso)</span>
+            <span data-val="Sin preferencia" class="chip">Sin preferencia</span>
+        </div>
+        <div class="section-title">Perfil de sabores</div>
+        <div class="chips-container" id="saborGroup">
+            <span data-val="Ligero y fresco" class="chip">Ligero y fresco</span>
+            <span data-val="Frutal y aromático" class="chip">Frutal y aromático</span>
+            <span data-val="Seco y mineral" class="chip">Seco y mineral</span>
+            <span data-val="Robusto y especiado" class="chip">Robusto y especiado</span>
+            <span data-val="Con notas dulces" class="chip">Con notas dulces</span>
+        </div>
+        <button class="btn-primary" id="toStep2Btn">Ver la carta del Asador →</button>
+    </div>
+
+    <!-- STEP 2: CARTA DEL ASADOR (datos reales del PDF) -->
+    <div id="step2" class="step" style="display: none;">
+        <div class="section-title first-title">La Carta del Asador</div>
+        <div style="font-size: 12px; color:#B59D7A; margin-bottom: 6px;">PASO 2 DE 3 — Elige tus platos</div>
+        <div id="platoCounter" class="counter">Platos seleccionados: 0</div>
+        <div id="cartasContainer"></div>
+        <button class="btn-primary" id="toStep3Btn">Recomendar vinos ✦</button>
+        <button class="btn-secondary" id="backToProfileBtn">← Volver al perfil</button>
+    </div>
+
+    <!-- STEP 3: RESULTADOS con tres recomendaciones: ACCESIBLE, LA IDEAL, PREMIUM -->
+    <div id="step3" class="step" style="display: none;">
+        <div id="resultsContent"></div>
+        <button class="btn-secondary" id="restartBtn">Empezar de nuevo</button>
+    </div>
+</div>
+
+<script>
+    // ======================= CARTA DEL ASADOR (basada en PDF real, sin nombres de marca) ======================
+    const CARTA_ASADOR = {
+        "De la Huerta": [
+            { id: "berenjena", nombre: "Berenjena japonesa a la brasa", desc: "Ahumado sutil", precio: "9,3 €" },
+            { id: "verduras_parrilla", nombre: "Verduras de temporada a la parrilla", desc: "", precio: "14,5 €" },
+            { id: "lechuga_viva", nombre: "Lechuga viva con tomate rosado", desc: "Aliño especial", precio: "14 €" },
+            { id: "aguacate_parrilla", nombre: "Aguacate a la parrilla", desc: "Ensalada caprese templada", precio: "13,5 €" },
+            { id: "puerro_asado", nombre: "Puerro asado con demi glace", desc: "", precio: "8,5 €" },
+            { id: "alcachofas_confit", nombre: "Alcachofas confitadas con foie", desc: "Mayonesa de tahini", precio: "18 €" }
+        ],
+        "Entrantes (Fríos y clásicos)": [
+            { id: "jamon_bellota", nombre: "Tabla de jamón de bellota 100%", desc: "", precio: "26 €" },
+            { id: "croquetas_jamon", nombre: "Croquetas de jamón Ibérico y boletus", desc: "", precio: "14 €" },
+            { id: "tataki_wagyu", nombre: "Tataki de Wagyu con pimientos de padrón", desc: "", precio: "24,5 €" },
+            { id: "burrata_puglia", nombre: "Burrata de Puglia con tomate azul", desc: "Aguacate, pistachos", precio: "16 €" },
+            { id: "steak_tartar_wagyu", nombre: "Steak tartar de Wagyu", desc: "", precio: "26,5 €" },
+            { id: "anchoas", nombre: "Anchoa del Cantábrico", desc: "AOVE cosecha temprana", precio: "23 €" },
+            { id: "tartar_atun", nombre: "Tartar de atún rojo con huevo frito", desc: "", precio: "25 €" }
+        ],
+        "Entrantes a la Brasa": [
+            { id: "mollejas", nombre: "Mollejas de ternera estilo asador", desc: "", precio: "20 €" },
+            { id: "zamburinas", nombre: "Zamburiñas a la brasa (5u)", desc: "", precio: "19,8 €" },
+            { id: "pulpo_brasa", nombre: "Pulpo a las brasas", desc: "Puré de patatas y ajada", precio: "28 €" }
+        ],
+        "Pastas": [
+            { id: "canelon_pitu", nombre: "Canelón de Pitu Caleya", desc: "Bechamel de trufa", precio: "17,5 €" },
+            { id: "pappardelle", nombre: "Pappardelle con gambón en su jugo", desc: "", precio: "19,5 €" }
+        ],
+        "Cortes y Carnes (Asador)": [
+            { id: "lomo_alto", nombre: "Lomo alto (350gr)", desc: "Raza Retinta", precio: "48 €" },
+            { id: "chuleton_premium", nombre: "Chuletón premium 1kg", desc: "Raza Simmental", precio: "92 €" },
+            { id: "t_bone", nombre: "T-bone 1kg", desc: "Lomo bajo y solomillo", precio: "88 €" },
+            { id: "entrana_ternera", nombre: "Entraña de ternera 300gr", desc: "", precio: "32 €" },
+            { id: "ojo_bife", nombre: "Ojo de bife 300gr", desc: "Estilo argentino", precio: "46 €" },
+            { id: "bife_chorizo", nombre: "Bife de chorizo 300gr", desc: "Lomo bajo", precio: "44 €" },
+            { id: "black_angus_500", nombre: "Lomo alto Black Angus 500gr", desc: "", precio: "68 €" },
+            { id: "milanesa_lomo", nombre: "Milanesa de lomo con trufa", desc: "Huevo escalfado", precio: "26 €" }
+        ],
+        "Pescados": [
+            { id: "rodaballo", nombre: "Rodaballo con mantequilla ahumada", desc: "Verduritas baby", precio: "29 €" },
+            { id: "rape", nombre: "Rape al horno con langostinos", desc: "", precio: "32 €" }
+        ]
+    };
+
+    // ======================= BASE DE VINOS (selección real de la bodega, sin marcas de restaurante) ======================
+    const VINOS_BASE = {
+        "Tinto": {
+            accesible: { nombre: "Pruno (Ribera del Duero)", bodega: "Finca Resalso", do: "D.O. Ribera del Duero", precio: "28 €", descripcion: "Frutos negros, regaliz, taninos dulces. Joven y expresivo.", nota: "Un tinto sin complejidades pero con carácter. Ideal para carnes a la brasa del día a día. Excelente relación calidad-precio." },
+            ideal: { nombre: "Pesquera Crianza", bodega: "Alejandro Fernández", do: "D.O. Ribera del Duero", precio: "38 €", descripcion: "Crianza clásica, cuero y fruta confitada. Elegancia rústica.", nota: "El equilibrio perfecto: estructura, fruta y madera bien integrada. Marida a la perfección con chuletón y cortes nobles." },
+            premium: { nombre: "Aalto", bodega: "Aalto", do: "D.O. Ribera del Duero", precio: "74 €", descripcion: "Gran vino de parcela, potente y sedoso. Final largo.", nota: "Para ocasiones especiales. Su concentración frutal y elegancia subliman el Black Angus o el T-bone." }
+        },
+        "Blanco": {
+            accesible: { nombre: "Javier Sanz Verdejo", bodega: "Javier Sanz", do: "D.O. Rueda", precio: "28 €", descripcion: "Cítrico, hinojo, notas herbáceas. Muy fresco.", nota: "Frescura atlántica a un precio imbatible. Perfecto para mariscos a la brasa y ensaladas." },
+            ideal: { nombre: "Contino Blanco", bodega: "CVNE", do: "D.O.Ca. Rioja", precio: "52 €", descripcion: "Fermentado en barrica, frutas de hueso y vainilla.", nota: "Excelente con rodaballo ahumado y rape. La untuosidad envuelve los pescados sin enmascararlos." },
+            premium: { nombre: "Viña Tondonia Blanco Reserva", bodega: "López de Heredia", do: "D.O.Ca. Rioja", precio: "68 €", descripcion: "Blanco oxidativo único, notas de frutos secos y miel.", nota: "Un clásico eterno. Maridaje complejo para canelón de trufa o tartar de Wagyu." }
+        },
+        "Rosado": {
+            accesible: { nombre: "Roselito", bodega: "Viñedos", do: "D.O. Ribera del Duero", precio: "28 €", descripcion: "Fresco, frutal, paso vivo.", nota: "Clásico para jamón ibérico y croquetas. Acidez vibrante que limpia la grasa." },
+            ideal: { nombre: "Marqués de Murrieta Primer Rosé", bodega: "Murrieta", do: "D.O.Ca. Rioja", precio: "54 €", descripcion: "Rosado con cuerpo, frambuesa y flores.", nota: "Sorprendente con ahumados y embutidos. Mayor estructura que un rosado común." },
+            premium: { nombre: "Chivite Colección 125 Rosado", bodega: "Chivite", do: "D.O. Navarra", precio: "58 €", descripcion: "Rosado premium de autor, complejo y persistente.", nota: "Para ocasiones especiales, marida con mariscos nobles y ahumados de autor." }
+        },
+        "Espumoso": {
+            accesible: { nombre: "Gramona III Lustros", bodega: "Gramona", do: "D.O. Cava", precio: "62 €", descripcion: "Larga crianza, burbuja fina, panadería.", nota: "Espectacular con zamburiñas a la brasa y anchoas. La acidez contrasta con el punto de brasa." },
+            ideal: { nombre: "Recaredo Terrers Brut Nature", bodega: "Recaredo", do: "D.O. Cava", precio: "68 €", descripcion: "Cava ecológico, mineral y seco.", nota: "Marida con todo tipo de mariscos y pescados a la brasa. Elegancia y pureza." },
+            premium: { nombre: "Dom Perignon", bodega: "Moët & Chandon", do: "Champagne", precio: "310 €", descripcion: "Champagne mítico, complejidad floral y brioche.", nota: "La joya para una celebración. Sublima cualquier aperitivo de lujo." }
+        },
+        "Generoso": {
+            accesible: { nombre: "Harvey's Oloroso", bodega: "Harvey's", do: "Jerez-Xérès", precio: "28 €", descripcion: "Notas de nuez, frutos secos, oxidativo.", nota: "Clásico para consomés y carnes curadas. Ideal con mollejas." },
+            ideal: { nombre: "Harvey's Palo Cortado", bodega: "Harvey's", do: "Jerez-Xérès", precio: "32 €", descripcion: "Equilibrio entre finura y cuerpo.", nota: "Excelente con steak tartar y canelón de trufa. Combinación clásica y sofisticada." },
+            premium: { nombre: "Tío Pepe En Rama", bodega: "González Byass", do: "Jerez-Xérès", precio: "45 €", descripcion: "Fino en rama, máxima expresión.", nota: "Para paladares exigentes, maridaje con pescados ahumados y encurtidos gourmet." }
+        }
+    };
+
+    let selectedProfile = { edad: "", genero: "", frec: "", tipo: "", sabor: "" };
+    let selectedPlatos = {};
+    let currentStep = 1;
+
+    function updatePips(step) {
+        document.querySelectorAll('.pip').forEach((pip, idx) => {
+            if (idx+1 <= step) pip.classList.add('active');
+            else pip.classList.remove('active');
+        });
+    }
+    function showStep(step) {
+        document.getElementById('step1').style.display = step === 1 ? 'block' : 'none';
+        document.getElementById('step2').style.display = step === 2 ? 'block' : 'none';
+        document.getElementById('step3').style.display = step === 3 ? 'block' : 'none';
+        currentStep = step;
+        updatePips(step);
+        if (step === 2) renderCarta();
+    }
+
+    function initChips(containerId, key) {
+        const container = document.getElementById(containerId);
+        const chips = container.querySelectorAll('.chip');
+        chips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                const val = chip.getAttribute('data-val');
+                chips.forEach(c => c.classList.remove('selected'));
+                chip.classList.add('selected');
+                selectedProfile[key] = val;
+            });
+            if (selectedProfile[key] && chip.getAttribute('data-val') === selectedProfile[key]) chip.classList.add('selected');
+        });
+    }
+    function loadProfileFromUI() {
+        selectedProfile.edad = document.getElementById('edadSelect').value;
+        selectedProfile.genero = document.getElementById('generoSelect').value;
+    }
+    function validateStep1() {
+        loadProfileFromUI();
+        if (!selectedProfile.edad || !selectedProfile.genero || !selectedProfile.frec || !selectedProfile.tipo || !selectedProfile.sabor) {
+            alert("Por favor completa todos los campos del perfil.");
+            return false;
+        }
+        return true;
+    }
+
+    function renderCarta() {
+        const container = document.getElementById('cartasContainer');
+        container.innerHTML = '';
+        for (const [categoria, platos] of Object.entries(CARTA_ASADOR)) {
+            const catDiv = document.createElement('div');
+            const tituloCat = document.createElement('div');
+            tituloCat.className = 'categoria-titulo';
+            tituloCat.innerText = categoria.toUpperCase();
+            catDiv.appendChild(tituloCat);
+            const grid = document.createElement('div');
+            grid.className = 'cart-grid';
+            platos.forEach(plato => {
+                const card = document.createElement('div');
+                card.className = `plato-card ${selectedPlatos[plato.id] ? 'selected' : ''}`;
+                card.dataset.id = plato.id;
+                card.innerHTML = `
+                    <div class="plato-name">${plato.nombre}</div>
+                    <div class="plato-desc">${plato.desc || ' '}</div>
+                    <div class="plato-price">${plato.precio}</div>
+                `;
+                card.addEventListener('click', () => {
+                    if (selectedPlatos[plato.id]) delete selectedPlatos[plato.id];
+                    else selectedPlatos[plato.id] = plato.nombre;
+                    card.classList.toggle('selected');
+                    document.getElementById('platoCounter').innerText = `Platos seleccionados: ${Object.keys(selectedPlatos).length}`;
+                });
+                grid.appendChild(card);
+            });
+            catDiv.appendChild(grid);
+            container.appendChild(catDiv);
+        }
+        document.getElementById('platoCounter').innerText = `Platos seleccionados: ${Object.keys(selectedPlatos).length}`;
+    }
+
+    function getWineFamily() {
+        let tipoPref = selectedProfile.tipo;
+        const platosIds = Object.keys(selectedPlatos);
+        const hasRedMeat = platosIds.some(id => ["chuleton_premium","t_bone","black_angus_500","entrana_ternera","lomo_alto","bife_chorizo","ojo_bife"].includes(id));
+        const hasFish = platosIds.some(id => ["rodaballo","rape","zamburinas","anchoas"].includes(id));
+        
+        if (tipoPref === "Sin preferencia") {
+            if (hasRedMeat) return "Tinto";
+            if (hasFish) return "Blanco";
+            return "Rosado";
+        }
+        if (tipoPref === "Espumoso") return "Espumoso";
+        if (tipoPref === "Generoso") return "Generoso";
+        return tipoPref;
+    }
+
+    function getThreeRecommendations() {
+        const family = getWineFamily();
+        const wines = VINOS_BASE[family] || VINOS_BASE["Tinto"];
+        const saborNote = selectedProfile.sabor === "Robusto y especiado" ? " (Tu perfil robusto encaja con vinos de cuerpo)" :
+                          selectedProfile.sabor === "Ligero y fresco" ? " (Priorizamos frescura para tu perfil ligero)" : "";
+        return {
+            accesible: { ...wines.accesible, nota_extra: saborNote },
+            ideal: { ...wines.ideal, nota_extra: saborNote },
+            premium: { ...wines.premium, nota_extra: saborNote }
+        };
+    }
+
+    function renderResults() {
+        const container = document.getElementById('resultsContent');
+        container.innerHTML = `<div class="spinner-text" id="spinnerMsg">El sumiller revisa sus mejores botellas<span class="dots">...</span></div>`;
+        let dotCount = 0;
+        const interval = setInterval(() => {
+            const spinner = document.getElementById('spinnerMsg');
+            if (spinner) {
+                const dots = '.'.repeat((dotCount % 3)+1);
+                spinner.innerHTML = `El sumiller selecciona tres opciones para ti${dots}`;
+                dotCount++;
+            }
+        }, 500);
+        
+        setTimeout(() => {
+            clearInterval(interval);
+            const recos = getThreeRecommendations();
+            const platosNombres = Object.values(selectedPlatos);
+            
+            let html = `<div style="text-align:center; margin-bottom:20px;">
+                            <span style="color:#C6A15B; font-size:12px;">✦ SUMILLER DIGITAL · TRES RECOMENDACIONES ✦</span>
+                            <div style="font-size:28px; font-style:italic;">Tu maridaje personalizado</div>
+                        </div>
+                        <div style="background:#1A110C; border:1px solid #4A3729; border-radius:24px; padding:20px; margin-bottom:24px;">
+                            <div style="color:#C6A15B; font-size:12px;">MENÚ SELECCIONADO</div>
+                            <div style="color:#E6D8C2; margin-top:8px; line-height:1.4;">${platosNombres.join(" · ")}</div>
+                            <div style="color:#A68F6F; font-size:13px; margin-top:12px; border-top:1px solid #3A2A22; padding-top:10px;">
+                                <span style="color:#C6A15B;">🎯 Perfil elegido:</span> ${selectedProfile.sabor} · preferencia: ${selectedProfile.tipo}
+                            </div>
+                        </div>
+                        <div class="wine-grid">`;
+            
+            // ACCESIBLE
+            html += `<div class="wine-card">
+                        <div class="wine-accent accesible"></div>
+                        <div class="wine-content">
+                            <div class="badge accesible">🍷 ACCESIBLE · Gran relación calidad-precio</div>
+                            <div class="wine-name">${recos.accesible.nombre}</div>
+                            <div class="wine-meta">${recos.accesible.bodega} · ${recos.accesible.do}</div>
+                            <div class="wine-desc">${recos.accesible.descripcion}</div>
+                            <div class="sommelier-note">🍷 Nota del sumiller: ${recos.accesible.nota} ${recos.accesible.nota_extra || ''}</div>
+                            <div class="wine-footer">
+                                <span class="wine-price">${recos.accesible.precio}</span>
+                                <span class="wine-pair">✨ Maridaje versátil · Ideal para el día a día</span>
+                            </div>
+                        </div>
+                    </div>`;
+            
+            // IDEAL
+            html += `<div class="wine-card">
+                        <div class="wine-accent ideal"></div>
+                        <div class="wine-content">
+                            <div class="badge ideal">⭐ LA IDEAL · Equilibrio perfecto</div>
+                            <div class="wine-name">${recos.ideal.nombre}</div>
+                            <div class="wine-meta">${recos.ideal.bodega} · ${recos.ideal.do}</div>
+                            <div class="wine-desc">${recos.ideal.descripcion}</div>
+                            <div class="sommelier-note">🍷 Nota del sumiller: ${recos.ideal.nota} ${recos.ideal.nota_extra || ''}</div>
+                            <div class="wine-footer">
+                                <span class="wine-price">${recos.ideal.precio}</span>
+                                <span class="wine-pair">✨ Armonía absoluta con tu menú</span>
+                            </div>
+                        </div>
+                    </div>`;
+            
+            // PREMIUM
+            html += `<div class="wine-card">
+                        <div class="wine-accent premium"></div>
+                        <div class="wine-content">
+                            <div class="badge premium">🏆 PREMIUM · Experiencia excepcional</div>
+                            <div class="wine-name">${recos.premium.nombre}</div>
+                            <div class="wine-meta">${recos.premium.bodega} · ${recos.premium.do}</div>
+                            <div class="wine-desc">${recos.premium.descripcion}</div>
+                            <div class="sommelier-note">🍷 Nota del sumiller: ${recos.premium.nota} ${recos.premium.nota_extra || ''}</div>
+                            <div class="wine-footer">
+                                <span class="wine-price">${recos.premium.precio}</span>
+                                <span class="wine-pair">✨ Ocasión especial · Máximo disfrute</span>
+                            </div>
+                        </div>
+                    </div>`;
+            
+            html += `</div>`;
+            container.innerHTML = html;
+        }, 1100);
+    }
+
+    function resetApp() {
+        selectedPlatos = {};
+        selectedProfile = { edad: "", genero: "", frec: "", tipo: "", sabor: "" };
+        document.getElementById('edadSelect').value = "";
+        document.getElementById('generoSelect').value = "";
+        ['frecGroup', 'tipoGroup', 'saborGroup'].forEach(id => {
+            document.querySelectorAll(`#${id} .chip`).forEach(ch => ch.classList.remove('selected'));
+        });
+        initChips('frecGroup', 'frec');
+        initChips('tipoGroup', 'tipo');
+        initChips('saborGroup', 'sabor');
+        showStep(1);
+    }
+
+    // Eventos
+    document.getElementById('toStep2Btn').addEventListener('click', () => { if (validateStep1()) showStep(2); });
+    document.getElementById('backToProfileBtn').addEventListener('click', () => showStep(1));
+    document.getElementById('toStep3Btn').addEventListener('click', () => {
+        if (Object.keys(selectedPlatos).length === 0) { alert("Elige al menos un plato de la carta del Asador."); return; }
+        showStep(3);
+        renderResults();
+    });
+    document.getElementById('restartBtn').addEventListener('click', () => resetApp());
+    
+    initChips('frecGroup', 'frec');
+    initChips('tipoGroup', 'tipo');
+    initChips('saborGroup', 'sabor');
+    showStep(1);
+</script>
+</body>
+</html>
